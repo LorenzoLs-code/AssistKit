@@ -1,6 +1,7 @@
 class Registry:
     def __init__(self, registrys:list[Registry] = []):
         self._tools: dict[str, function] = {}
+        self._onStarts: list[function] = []
         self._attributes = {}
 
         self._SystemPromt_extensions:list[str] = []
@@ -8,9 +9,10 @@ class Registry:
 
         for registry in registrys:
             self._tools     .update(registry._tools)
+            self._onStarts  .extend(registry._onStarts)
             self._attributes.update(registry._attributes)
 
-            self._SystemPromt_extensions.extend(registry.SystemPromt_extensions[1:])
+            self._SystemPromt_extensions    .extend(registry.SystemPromt_extensions[1:])
             self._SystemPromt_liveExtensions.update(registry.SystemPromt_liveExtensions)
 
     def addSystemPromtExtension(self, extension:str):
@@ -30,6 +32,12 @@ class Registry:
             return func
         return decorator
 
+    def onStart(self):
+        def decorator(func):
+            self._onStarts.append(func)
+            return func
+        return decorator
+
     
     def setAttributes(self **attributes):
         self._attributes.update(attributes)
@@ -41,6 +49,10 @@ class Registry:
             raise AttributeError(name=name, obj=self)
 
     # ===== User funcs =====
+    def init(self):
+        for func in self._onStarts:
+            func(self)
+    
     def getSystemPromtExtension(self) -> str:
         return "\n".join(self._SystemPromt_extensions)
     
