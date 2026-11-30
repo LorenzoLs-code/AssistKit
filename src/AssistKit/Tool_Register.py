@@ -4,15 +4,20 @@ class Registry:
         self._attributes = {}
 
         self._SystemPromt_extensions:list[str] = []
+        self._SystemPromt_liveExtensions:dict[str, str] = []
 
         for registry in registrys:
             self._tools     .update(registry._tools)
             self._attributes.update(registry._attributes)
 
             self._SystemPromt_extensions.extend(registry.SystemPromt_extensions[1:])
+            self._SystemPromt_liveExtensions.update(registry.SystemPromt_liveExtensions)
 
     def addSystemPromtExtension(self, extension:str):
         self._SystemPromt_extensions.append(extension)
+
+    def addSystemPromtLiveExtension(self, heading:str, contents:str):
+        self._SystemPromt_liveExtensions[heading] = contents
 
     
     def register(self, level:int):
@@ -38,6 +43,10 @@ class Registry:
     # ===== User funcs =====
     def getSystemPromtExtension(self) -> str:
         return "\n".join(self._SystemPromt_extensions)
+    
+    def getSystemPromtLiveExtension(self) -> str:
+        return "\n".join(f"{k}\n{v}" for k, v in self._SystemPromt_liveExtensions.items())
+
     
     def ollamaParse(self) -> list[function]:
         return list(self._tools.values())
