@@ -18,8 +18,10 @@ class Registry:
     def addSystemPromtExtension(self, extension:str):
         self._SystemPromt_extensions.append(extension)
 
-    def addSystemPromtLiveExtension(self, heading:str, contents:str):
-        self._SystemPromt_liveExtensions[heading] = contents
+    def addSystemPromtLiveExtension(self, heading:str, content:str):
+        self._SystemPromt_liveExtensions[heading] = content
+    def delSystemPromtLiveExtension(self, heading:str):
+        self._SystemPromt_liveExtensions.pop(heading:str)
 
     
     def register(self, level:int):
