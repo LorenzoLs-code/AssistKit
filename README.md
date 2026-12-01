@@ -6,7 +6,7 @@ This collection is **partly** aimed specifically for assistants/agents/LLMs who 
 The tools are categorized.
 | category | code | description |
 |----------|------|-------------|
-| SelfImprovement   | Planned | Tools for reading/writing personal notes for itself |
+| SelfImprovement   | [code](https://github.com/LorenzoLs-code/AssistKit/blob/main/src/AssistKit/Tools_SelfImprovement.py) | Tools for reading/writing personal notes for itself |
 | EverydayUtilities | [code](https://github.com/LorenzoLs-code/AssistKit/blob/main/src/AssistKit/Tools_EverydayUtilities.py) | These tools make an assistant in everyday life more pleasant |
 | FileUtilities     | Planned | Tools for reading/processing files |
 | DevUtilities      | [code](https://github.com/LorenzoLs-code/AssistKit/blob/main/src/AssistKit/Tools_DevUtilities.py) | These tools make an assistant for developers more helpful |
@@ -27,10 +27,11 @@ The tools are categorized.
 ## Tools
 
 **SelfImprovement**
-- [ ] write note
-- [ ] delete note
-- [ ] get all-around notes
-- [ ] get categorized notes
+- [ ] system promt extention for note handeling
+- [ ] function docs
+- [x] write note
+- [x] delete note
+- [x] get categorized notes
 
 **EverydayUtilities Checklist**
 - [x] get Time/Date & Time/Date calculator
