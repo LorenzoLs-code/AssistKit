@@ -27,8 +27,8 @@ The tools are categorized.
 ## Tools
 
 **SelfImprovement**
-- [ ] system promt extention for note handeling
-- [ ] function docs
+- [x] system promt extention for note handeling
+- [x] function docs
 - [x] write note
 - [x] delete note
 - [x] get categorized notes
