@@ -1,4 +1,9 @@
 # THIS IS NOT COMPLETE
+## AssistKit
+Install *dynaconf*
+```bash
+pip install dynaconf
+```
 
 ## DevUtilities
 1. Install Git
